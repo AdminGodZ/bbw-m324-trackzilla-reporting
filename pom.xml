@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Bewusst eigenständig: kein Parent aus TrackZilla, kein Reactor -->
+    <groupId>ch.clip</groupId>
+    <artifactId>trackzilla-reporting</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>trackzilla-reporting</name>
+    <description>Separates Projekt, das trackzilla-common aus GitHub Packages konsumiert (M324, Aufgabe 07)</description>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <trackzilla-common.version>1.0.0</trackzilla-common.version>
+        <junit.version>5.10.3</junit.version>
+    </properties>
+
+    <!-- Woher Maven trackzilla-common lädt. Die id muss zum <server> in ~/.m2/settings.xml passen,
+         sonst schickt Maven keine Zugangsdaten mit (GitHub Packages verlangt auch beim Lesen ein Token). -->
+    <repositories>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages – AdminGodZ/bbw-m324-trackzilla</name>
+            <url>https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>ch.clip</groupId>
+            <artifactId>trackzilla-common</artifactId>
+            <version>${trackzilla-common.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>ch.clip.trackzilla.reporting.ReportingApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

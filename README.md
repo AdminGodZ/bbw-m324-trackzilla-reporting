@@ -1,0 +1,35 @@
+# bbw-m324-trackzilla-reporting
+
+Separates Maven-Projekt aus **M324, Lernaufgabe 14.3 (Aufgabe 07)**. Es konsumiert die Library
+[`ch.clip:trackzilla-common`](https://github.com/AdminGodZ/bbw-m324-trackzilla/packages) aus **GitHub Packages**,
+nicht aus dem Reactor des Hauptprojekts [bbw-m324-trackzilla](https://github.com/AdminGodZ/bbw-m324-trackzilla).
+
+## Voraussetzungen
+
+- Java 17
+- Ein GitHub Personal Access Token (classic) mit `read:packages` in `~/.m2/settings.xml`.
+  GitHub Packages verlangt auch beim Lesen öffentlicher Maven-Packages eine Anmeldung.
+  Die `<id>` muss mit der `<repository>`-id in der `pom.xml` übereinstimmen:
+
+```xml
+<settings>
+  <servers>
+    <server>
+      <id>github</id>
+      <username>DEIN_GITHUB_USER</username>
+      <password>DEIN_TOKEN</password>
+    </server>
+  </servers>
+</settings>
+```
+
+## Bauen und starten
+
+```bash
+./mvnw -U clean package   # lädt trackzilla-common aus GitHub Packages ("Downloading from github")
+./mvnw -q exec:java       # gibt einen kleinen Personen-Report mit PersonDto aus
+```
+
+Die Version der Library steht im Property `trackzilla-common.version` der `pom.xml`.
+
+Dokumentation: [Aufgabe 07](https://github.com/AdminGodZ/bbw-m324-trackzilla/blob/main/docs/Aufgabe-07.md)

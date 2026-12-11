@@ -30,6 +30,12 @@ nicht aus dem Reactor des Hauptprojekts [bbw-m324-trackzilla](https://github.com
 ./mvnw -q exec:java       # gibt einen kleinen Personen-Report mit PersonDto aus
 ```
 
-Die Version der Library steht im Property `trackzilla-common.version` der `pom.xml`.
+Die Version der Library steht im Property `trackzilla-common.version` der `pom.xml`
+(aktuell **1.0.1**, Patch-Release aus Aufgabe 09).
 
-Dokumentation: [Aufgabe 07](https://github.com/AdminGodZ/bbw-m324-trackzilla/blob/main/docs/Aufgabe-07.md)
+> **Hinweis zu `-U`:** Wurde eine Version angefragt, bevor sie veröffentlicht war, merkt sich Maven den
+> Fehlschlag (`*.lastUpdated` im lokalen Repository) und fragt nicht erneut nach. `-U` erzwingt die erneute
+> Auflösung.
+
+Dokumentation: [Aufgabe 07](https://github.com/AdminGodZ/bbw-m324-trackzilla/blob/main/docs/Aufgabe-07.md),
+[Aufgabe 09](https://github.com/AdminGodZ/bbw-m324-trackzilla/blob/main/docs/Aufgabe-09.md)

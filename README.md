@@ -16,8 +16,8 @@ nicht aus dem Reactor des Hauptprojekts [bbw-m324-trackzilla](https://github.com
   <servers>
     <server>
       <id>github</id>
-      <username>DEIN_GITHUB_USER</username>
-      <password>DEIN_TOKEN</password>
+      <username>dein-github-user</username>
+      <password>dein-token-mit-read-packages</password>
     </server>
   </servers>
 </settings>
